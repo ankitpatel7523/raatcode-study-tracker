@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Study alarm time, funny sound selection, penalty test mode, and onboarding seed state for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "alarmHour": { "type": "integer" },
+        "alarmMinute": { "type": "integer" },
+        "alarmEnabled": { "type": "boolean" },
+        "selectedSound": { "type": "string", "enum": ["GIGGLE", "RONA", "SQUEAK", "BOING", "HORN"] },
+        "penaltyTestOverride": { "type": "boolean" },
+        "journeyStartDate": { "type": "string" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "alarmHour", "alarmMinute", "alarmEnabled", "selectedSound", "penaltyTestOverride", "journeyStartDate", "seeded", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily study minutes, target minutes (120 or 240), and completed session count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "minutesStudied": { "type": "integer" },
+        "targetMinutes": { "type": "integer" },
+        "penaltyActive": { "type": "boolean" },
+        "sessionsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "minutesStudied", "targetMinutes", "penaltyActive", "sessionsCount", "createdAt", "updatedAt"]
+    },
+    "StudyCategory": {
+      "title": "StudyCategory",
+      "description": "Syllabus category such as Python, Java, HTML, CSS, JavaScript, or a custom user category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "customCategory": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "colorHex", "customCategory", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "StudyTopic": {
+      "title": "StudyTopic",
+      "description": "Syllabus topic with notes, code snippet, resource link, completion, and Python quiz state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "dayNumber": { "type": "integer" },
+        "notes": { "type": "string" },
+        "codeSnippet": { "type": "string" },
+        "resourceLink": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "quizPassed": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "categoryId", "categoryName", "dayNumber", "notes", "completed", "quizPassed", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "HackathonEvent": {
+      "title": "HackathonEvent",
+      "description": "Event or hackathon reminder with name, date, optional local image path, and external link.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "eventLink": { "type": "string" },
+        "imageRef": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "eventDate", "eventLink", "imageRef", "notes", "createdAt", "updatedAt"]
+    },
+    "QuizHistoryItem": {
+      "title": "QuizHistoryItem",
+      "description": "History of attempted Python quiz questions for Revision Mode and weak-topic practice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "topicHint": { "type": "string" },
+        "question": { "type": "string" },
+        "codeSnippet": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "selectedIndex": { "type": "integer" },
+        "answeredCorrectly": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["TOPIC", "ALARM", "AI", "REVISION"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "topicHint", "question", "codeSnippet", "options", "correctIndex", "explanation", "selectedIndex", "answeredCorrectly", "source", "createdAt", "updatedAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Shared friends study room for comparing streaks, daily hours, and sending funny challenge nudges.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "creatorUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "entries": { "type": "object" },
+        "nudgeTargetUid": { "type": "string" },
+        "nudgeSenderName": { "type": "string" },
+        "nudgeSound": { "type": "string" },
+        "nudgeToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "creatorUid", "memberUids", "entries", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "UserPreferences" },
+      "description": "Per-user study alarm, funny sound, and penalty settings."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "DailyLog" },
+      "description": "Per-user daily study time logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "StudyCategory" },
+      "description": "Per-user syllabus categories (default + custom)."
+    },
+    "/users/{userId}/topics/{topicId}": {
+      "schema": { "$ref": "StudyTopic" },
+      "description": "Per-user 60-day Python, web, and custom topics with code snippets and links."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "HackathonEvent" },
+      "description": "Per-user hackathon and coding event reminders."
+    },
+    "/users/{userId}/quizHistory/{recordId}": {
+      "schema": { "$ref": "QuizHistoryItem" },
+      "description": "Per-user quiz attempt log for Revision Mode."
+    },
+    "/studyRooms/{roomId}": {
+      "schema": { "$ref": "StudyRoom" },
+      "description": "Shared friends study room leaderboard and challenge nudges."
+    }
+  }
+}

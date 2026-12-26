@@ -1,0 +1,6 @@
+{
+  "name": "RaatCode",
+  "description": "Night study timer (10 PM–12 AM), missed-day 4h penalty target, alarm with Python quiz & runaway snooze, funny sounds, 60-day Python & web syllabus, custom topics, streaks, weekly chart, sharing, and hackathon reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
